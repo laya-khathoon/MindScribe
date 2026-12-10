@@ -15,6 +15,21 @@ no cloud, no API key.
 - **Local storage only** - notes and transcripts live in an on-device
   SQLite database. Delete any note at any time.
 
+## Project structure
+
+```text
+src/
+├── app/                       # expo-router screens: index, record, explore, settings
+├── components/                # shared UI (themed views and text, tabs, hints)
+├── constants/                 # shared constants
+├── db/database.ts             # SQLite: notes and transcripts tables and queries
+├── hooks/                     # colour scheme and theme hooks
+├── services/transcription.ts  # whisper.rn model download and transcribe
+└── types/                     # shared TypeScript types
+scripts/reset-project.js       # resets the Expo starter files
+DEVELOPMENT.md                 # setup, scripts, source map, why a dev build is needed
+```
+
 ## Tech stack
 
 - [Expo](https://expo.dev) + React Native (file-based routing with expo-router)
