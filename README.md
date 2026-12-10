@@ -57,5 +57,23 @@ npx expo start
 See [DEVELOPMENT.md](DEVELOPMENT.md) for the scripts, the source map and why
 transcription needs a development build.
 
+## Privacy
+
+- Notes, audio files and transcripts stay on the phone, in the app's own SQLite
+  database and file storage. There is no account, no sync and no server.
+- The only network request the app makes is the one-time download of the
+  `ggml-tiny.en` Whisper model from Hugging Face on first transcription. After
+  that, transcription works offline.
+- Deleting a note deletes its row and its recording. Uninstalling the app removes
+  everything it stored.
+
+## What it does not do yet
+
+- No cloud backup or sync between devices, by design.
+- English transcription only: the bundled model is the tiny English one.
+- No export to text files yet; transcripts are readable in the app.
+- Recording, playback, search and storage work in Expo Go, but transcription
+  needs a development build.
+
 Then open the app in a development build on your phone (transcription needs
 a development build, not Expo Go, because `whisper.rn` uses native code).
