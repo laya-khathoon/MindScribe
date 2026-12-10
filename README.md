@@ -54,6 +54,16 @@ npm install
 npx expo start
 ```
 
+### If something goes wrong
+
+- **Transcription does nothing in Expo Go.** Expected: `whisper.rn` is native
+  code, so use a development build.
+- **The first transcription hangs.** It is downloading the model. It needs a
+  network connection once; later runs are offline.
+- **Metro starts on the wrong port.** Close the other Expo project, or start with
+  `npx expo start --port 8082`.
+- **TypeScript errors after a pull.** Run `npm install` again; the lockfile moved.
+
 See [DEVELOPMENT.md](DEVELOPMENT.md) for the scripts, the source map and why
 transcription needs a development build.
 
