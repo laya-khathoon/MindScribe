@@ -37,6 +37,16 @@ DEVELOPMENT.md                 # setup, scripts, source map, why a dev build is 
 - `expo-sqlite` for local storage
 - `whisper.rn` for on-device speech-to-text
 
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Start the Expo dev server |
+| `npm run android` | Start and open on an Android device or emulator |
+| `npm run ios` | Start and open on an iOS simulator |
+| `npm run web` | Start the web preview (no transcription: it needs native code) |
+| `npm run lint` | Run `expo lint` |
+
 ## Run it
 
 ```bash
