@@ -46,6 +46,7 @@ DEVELOPMENT.md                 # setup, scripts, source map, why a dev build is 
 | `npm run ios` | Start and open on an iOS simulator |
 | `npm run web` | Start the web preview (no transcription: it needs native code) |
 | `npm run lint` | Run `expo lint` |
+| `npm run typecheck` | Check the TypeScript with `tsc --noEmit` |
 
 ## Run it
 
