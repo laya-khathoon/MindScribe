@@ -20,6 +20,7 @@ Scripts in `package.json`:
 | `npm run ios` | Start and open on an iOS simulator |
 | `npm run web` | Start the web preview |
 | `npm run lint` | Run `expo lint` |
+| `npm run typecheck` | Type-check the TypeScript without building (`tsc --noEmit`) |
 | `npm run reset-project` | Reset the starter project files |
 
 ## Development build, not Expo Go
