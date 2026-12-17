@@ -66,15 +66,23 @@ export async function saveVoiceNote(
   audioUri: string,
   durationMillis: number
 ): Promise<number> {
+  // The title is shown in every list, so a blank one would leave a nameless
+  // row the user cannot pick out. Trim first, then refuse rather than save it.
+  const cleanTitle = title.trim();
+
+  if (!cleanTitle) {
+    throw new Error('A voice note needs a title.');
+  }
+
   const db = await getDatabase();
 
   const result = await db.runAsync(
     `INSERT INTO voice_notes
       (title, audio_uri, duration_millis, created_at)
      VALUES (?, ?, ?, ?);`,
-    title,
+    cleanTitle,
     audioUri,
-    durationMillis,
+    Math.max(0, Math.round(durationMillis)),
     new Date().toISOString()
   );
 
