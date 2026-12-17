@@ -50,3 +50,12 @@ src/
 Notes and transcripts live only in the on-device SQLite database. There is
 no account, no sync, and no network call after the one-time model download,
 so a privacy review mostly means checking that no new network calls appear.
+
+
+## Saving a note
+
+`saveVoiceNote` in `src/db/database.ts` trims the title before it writes and
+throws `A voice note needs a title.` on a blank one, so the list never holds a
+nameless row. It also clamps the duration to a whole number of milliseconds of
+at least zero, so a negative or fractional recording length cannot reach the
+database.
