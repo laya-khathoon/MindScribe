@@ -22,7 +22,7 @@ src/
 ├── app/                       # expo-router screens: index, record, explore, settings
 ├── components/                # shared UI (themed views and text, tabs, hints)
 ├── constants/                 # shared constants
-├── db/database.ts             # SQLite: notes and transcripts tables and queries
+├── db/database.ts             # SQLite: the notes table, its transcript column, queries
 ├── hooks/                     # colour scheme and theme hooks
 ├── services/transcription.ts  # whisper.rn model download and transcribe
 └── types/                     # shared TypeScript types
