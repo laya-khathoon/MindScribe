@@ -76,9 +76,12 @@ export default function HomeScreen() {
     const recentCutoff = now - RECENT_DAYS * DAY_IN_MILLISECONDS;
 
     return notes.filter((note) => {
-      const matchesSearch = note.title
-        .toLowerCase()
-        .includes(normalizedQuery);
+      // A note's words are in its transcript as often as in its title, so the
+      // search reads both. A note that has not been transcribed yet has no
+      // transcript, which is not an error: it just has nothing to match.
+      const matchesSearch =
+        note.title.toLowerCase().includes(normalizedQuery) ||
+        (note.transcript ?? '').toLowerCase().includes(normalizedQuery);
 
       if (!matchesSearch) {
         return false;
