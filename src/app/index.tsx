@@ -417,7 +417,7 @@ export default function HomeScreen() {
 
             <Text style={styles.emptyDescription}>
               {searchQuery.trim()
-                ? 'Try another title or clear your search.'
+                ? 'Try another word, or clear your search.'
                 : 'There are no notes in this category yet.'}
             </Text>
 
