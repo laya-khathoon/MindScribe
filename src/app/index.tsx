@@ -324,10 +324,10 @@ export default function HomeScreen() {
               style={styles.searchInput}
               value={searchQuery}
               onChangeText={setSearchQuery}
-              placeholder="Search your notes by title..."
+              placeholder="Search titles and transcripts..."
               placeholderTextColor="#899487"
               returnKeyType="search"
-              accessibilityLabel="Search voice notes by title"
+              accessibilityLabel="Search voice notes by title or transcript"
             />
 
             {searchQuery.length > 0 && (
