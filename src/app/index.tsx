@@ -436,8 +436,9 @@ export default function HomeScreen() {
         ) : (
           <>
             <Text style={styles.resultsText}>
-              Showing {filteredNotes.length}{' '}
-              {filteredNotes.length === 1 ? 'note' : 'notes'}
+              {searchQuery.trim()
+                ? `Showing ${filteredNotes.length} of ${notes.length} ${notes.length === 1 ? 'note' : 'notes'}`
+                : `Showing ${filteredNotes.length} ${filteredNotes.length === 1 ? 'note' : 'notes'}`}
             </Text>
 
             {filteredNotes.map((note) => {
